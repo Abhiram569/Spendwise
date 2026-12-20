@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Light mode tokens */
+  --bg-primary: #F7F8FC;
+  --bg-secondary: #EEF0F6;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F1F3F9;
+  --accent-primary: #6C63FF;
+  --accent-secondary: #5850EC;
+  --status-success: #16A36E;
+  --status-warning: #D98A1C;
+  --status-danger: #E0485A;
+  --text-primary: #11141C;
+  --text-secondary: #5A6478;
+  --border-subtle: #E1E5EE;
+  color-scheme: light;
+}
+
+.dark {
+  /* SpendWise default dark theme */
+  --bg-primary: #0B0D12;
+  --bg-secondary: #11141C;
+  --bg-card: #171B25;
+  --bg-elevated: #1D2330;
+  --accent-primary: #8B7CFF;
+  --accent-secondary: #6C63FF;
+  --status-success: #27C98B;
+  --status-warning: #F4B860;
+  --status-danger: #F16C78;
+  --text-primary: #F5F6FA;
+  --text-secondary: #9AA3B2;
+  --border-subtle: #282E3B;
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
